@@ -1,0 +1,53 @@
+:root{--bg:#f2f4f8;--card:#fff;--soft:#f6f8fc;--line:#dbe0ea;--tx:#101828;--dim:#566074;--ac:#2342d9;--acx:#fff;--ok:#127a46;--okbg:#e4f5ec;--bad:#b42318;--badbg:#fdeceb;--mark:#ffe58a;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1220;--card:#161d30;--soft:#1b2338;--line:#2a3450;--tx:#e8ecf5;--dim:#9aa5bd;--ac:#8fa7ff;--acx:#0d1220;--ok:#5fd394;--okbg:#10291d;--bad:#ff8a80;--badbg:#321517;--mark:#5a4a10}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 var(--sans);min-height:100vh}
+#app{max-width:760px;margin:0 auto;padding:18px 16px 40px}
+h1{font:700 1.7rem/1.1 var(--serif);margin:0}
+.sub{margin:.25rem 0 0;color:var(--dim);font-size:.88rem}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:.82rem;color:var(--dim)}
+.pill b{color:var(--ac)}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--ac);transition:width .3s}
+.bar.t i{background:var(--bad);transition:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}
+button{font:inherit;color:inherit;cursor:pointer}
+.mode{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.mode:hover{border-color:var(--ac)}
+.mode b{display:block;font-size:1.02rem}
+.mode small{color:var(--dim);display:block}
+.mode .bar{height:5px;margin:8px 0 2px}
+h2{font:700 1.15rem var(--serif);margin:0 0 6px}
+.tag{font-size:.82rem;color:var(--dim)}
+.q{font:600 1.18rem/1.4 var(--serif);margin:.5rem 0 .8rem}
+.opt{display:flex;gap:10px;width:100%;text-align:left;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin:8px 0;align-items:flex-start}
+.opt:hover:not(:disabled){border-color:var(--ac)}
+.opt .l{flex:none;width:1.6rem;height:1.6rem;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:.8rem;color:var(--dim);background:var(--card)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.no{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default;color:var(--tx)}
+.ex{margin-top:10px;padding:10px 12px;border-left:3px solid var(--ac);background:var(--soft);border-radius:6px;color:var(--dim);font-size:.93rem}
+.ex.g{border-color:var(--ok)}.ex.r{border-color:var(--bad)}
+.ex b{color:var(--tx)}
+.go{background:var(--ac);color:var(--acx);border:0;border-radius:10px;padding:10px 18px;font-weight:700;margin-top:12px}
+.ghost{background:none;border:1px solid var(--line);border-radius:10px;padding:8px 14px;color:var(--dim)}
+.ghost:hover{border-color:var(--ac);color:var(--tx)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:.85rem;padding:3px 12px;border-radius:99px;border:1px solid var(--line);color:var(--dim);background:none}
+.chip.on{border-color:var(--ac);color:var(--ac);font-weight:600}
+.row{text-align:center;margin:14px 0}
+.row .ghost{margin:3px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+td.k{background:var(--mark);font-weight:600}
+.scroll{overflow-x:auto}
+ul.n{margin:.3rem 0 .2rem;padding-left:1.1rem}ul.n li{margin:.45rem 0}
+textarea.in{width:100%;min-height:110px;margin:8px 0;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--tx);font:.8rem monospace}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--ac);padding:10px 16px;border-radius:12px;z-index:9;box-shadow:0 4px 18px #0003}
+.err{background:var(--badbg);border:1px solid var(--bad);color:var(--bad);border-radius:10px;padding:10px;margin:10px 0;font-size:.85rem}
+footer{color:var(--dim);font-size:.78rem;margin-top:24px;text-align:center}
+.badge{opacity:.45}.badge.got{opacity:1}
