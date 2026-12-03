@@ -4,7 +4,7 @@
    ===================================================================== */
 window.EXAM = {
   id: "unit6-12-stone-stylists",            // progress is saved per id, so a new exam starts fresh
-  title: "Exam Drill",
+  title: "Business Practice",
   subtitle: "Unit 6/12 · Principles of Management · Stone Stylists Ltd",
 
   categories: [

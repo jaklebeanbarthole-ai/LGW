@@ -1,15 +1,23 @@
-# Exam Drill
+# Business Practice (server edition)
 
-A static, server-free revision game. Quiz rounds, spaced repetition (weak questions come back more often), XP and ranks, daily challenge, timed blitz, nightmare mode, badges, hints and a notes page.
+Revision game with accounts, private/public profiles, leaderboards, prestige, daily challenge, mock test and "beat a mate" duels.
 
-**Current exam:** Unit 6/12 – Principles of Management (Stone Stylists Ltd)
+## Run it
+    node server/server.js          # Node 18+, no dependencies. Serves the site and the API on :3100
+    PORT=8080 ADMIN_KEY=secret node server/server.js
 
-## Put it on GitHub Pages
-1. Create a repository and upload everything in this folder (keep the `css` and `js` folders).
-2. Repository **Settings → Pages → Deploy from a branch → `main` / root**.
-3. Open `https://YOURNAME.github.io/REPO/`.
+Env vars: PORT, DATA (data.json path), ORIGIN (comma list, if the site is hosted elsewhere), ADMIN_KEY, MAX_USERS, STATIC.
+Site on another host (e.g. GitHub Pages): set `API` in `js/config.js` to your server's `/api` address.
 
-No server, no build step, no accounts. Progress is saved in the browser (`localStorage`); use **Backup / restore** in the menu to move it between devices.
+## Leaderboard
+Each row shows username, prestige (★ P#), XP title (rank), questions answered, XP and % mastered. Tabs: all-time, this week, today. Private accounts never appear; they see a dashed "hidden" row with the rank they would have.
 
 ## New exam
-Only `js/questions.js` changes. Replace it, give the exam a new `id` (progress is stored per id, so a new exam starts fresh) and re-upload. Optional: `node check.js` checks the questions before you upload.
+Only `js/questions.js` changes (give it a new `id`). `node check.js` validates it.
+
+## Tests
+    node tests/server.test.js
+    python3 tests/e2e.py   # needs Playwright; start the server first (see the top of the file)
+
+## Settings
+Gear button (top right, and the Me tab): colour themes (Dark default, Light, Warm paper, Ocean, Forest, Rose, High contrast, Match device), text size, reduce motion, reduce blur, easy-read font, colour-blind friendly colours. Stored on the device and, for logged-in players, as ~50 bytes on their account.
